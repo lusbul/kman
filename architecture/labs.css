@@ -1,0 +1,27 @@
+.arch-labs { color: var(--ink,#20343a); scroll-margin-top: 1rem; margin-block: 3.5rem; }
+.arch-labs__head { margin-bottom: 1.4rem; }
+.arch-labs__head h2 { margin: .2rem 0 .65rem; }
+.arch-labs__kicker { font-size: .78rem; letter-spacing: .11em; text-transform: uppercase; color: var(--accent,#116965); font-weight: 750; margin: 0; }
+.arch-lab { margin: .9rem 0; background: #fffcf6; border: 1px solid var(--line,#d5dcd6); border-radius: 18px; overflow: clip; }
+.arch-lab > summary { cursor: pointer; list-style-position: inside; padding: 1.1rem 1.25rem; font-weight: 720; font-size: 1.08rem; }
+.arch-lab > summary span { color: var(--accent,#116965); margin-inline: .35rem; font-variant-numeric: tabular-nums; }
+.arch-lab[open] > summary { border-bottom: 1px solid var(--line,#d5dcd6); }
+.arch-lab__body { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1rem,3vw,2rem); padding: clamp(.95rem,2.6vw,1.6rem); }
+.arch-lab__body p { margin: .65rem 0; }
+.arch-lab__body label { display: block; font-weight: 650; margin-top: .85rem; }
+.arch-lab__body label output { color: var(--accent,#116965); margin-left: .3rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.arch-lab__body input[type=range] { display: block; width: 100%; min-height: 36px; margin: 0; accent-color: var(--accent,#116965); }
+.arch-lab__body input[type=checkbox] { accent-color: var(--accent,#116965); width: 1.2rem; height: 1.2rem; margin: 0; }
+.arch-lab__body .arch-lab__check { display: flex; gap: .6rem; align-items: center; min-height: 44px; cursor: pointer; }
+.arch-lab__note { background: #e8f2ee; color: #174745; border-radius: 12px; padding: .75rem .9rem; }
+.arch-lab__caveat, .arch-lab__legend { font-size: .88rem; }
+.arch-lab__canvas { display: block; width: 100%; background: #f1ece0; border-radius: 12px; }
+.arch-lab__reset { color: #164d4a; border: 1px solid #7ca39a; background: #fffdf8; border-radius: 9px; font: inherit; font-weight: 640; min-height: 44px; padding: .4rem .75rem; cursor: pointer; }
+.arch-lab__floor { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .3rem; background: #e4e8df; border-radius: 12px; padding: .45rem; }
+.arch-lab__cell { width: 100%; min-width: 0; aspect-ratio: 1; border: 1px solid #91a9a1; border-radius: 7px; color: #193d3a; padding: 0; background: #fffdf8; line-height: 1; font: inherit; font-weight: 760; cursor: pointer; }
+.arch-lab__cell.is-path { background: #cae3da; }
+.arch-lab__cell.is-blocked { background: #514a42; color: #fffdf8; }
+.arch-lab__cell.is-fixed { background: #196e67; color: #fff; cursor: default; opacity: 1; }
+.arch-lab :focus-visible { outline: 3px solid #a3482d; outline-offset: 2px; }
+@media (max-width:720px) { .arch-lab__body { grid-template-columns: minmax(0,1fr); } }
+@media (max-width:390px) { .arch-lab__floor { gap: 3px; padding: 3px; } }

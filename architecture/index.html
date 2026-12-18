@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Архітектура та дизайн у Київській МАН: зміст трьох років, архітектурні тренажери і проєктний щоденник.">
+<title>Архітектура та дизайн · Київська МАН</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="labs.css">
+<script defer src="course.js"></script>
+<script defer src="app.js"></script>
+<script defer src="labs.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">До змісту</a>
+<header class="masthead"><div class="wrap menu"><a href="../">← Відділення інженерії</a><span>Київська МАН · Секція 05</span></div></header>
+<main id="main">
+<section class="wrap hero">
+<div>
+<p class="eyebrow"><span></span> Навчальна майстерня</p>
+<h1>Архітектура<br><em>та дизайн</em></h1>
+<p class="intro">Чому в одній кімнаті затишно, а в іншій губишся? Дослідіть простір, навчіться читати будівлі та перевірте власну ідею, перш ніж робити макет.</p>
+<div class="buttons"><a href="#course" class="button primary">Зміст курсу ↓</a><a href="#workshop" class="button">До тренажерів</a></div>
+</div>
+<figure class="hero-art"><img src="img/hero.webp" width="1240" height="827" alt="Концептуальний макет громадського павільйону на столі архітектора"><figcaption>01 / Від задуму до макета · концептуальна ілюстрація</figcaption></figure>
+</section>
+<nav aria-label="Розділи сторінки" class="sectionnav"><div class="wrap"><a href="#course">Програма</a><a href="#gallery">Детектив стилів</a><a href="#workshop">Тренажери</a><a href="#journal">Проєктний щоденник</a></div></nav>
+<section id="course" class="wrap block">
+<p class="eyebrow"><span></span> 01 / Зміст курсу</p>
+<h2>Оберіть рівень</h2>
+<p class="section-intro">Від архітектурного рисунка до захисту власного дослідження. У кожній темі є коротке пояснення, практичне завдання і запитання для самоперевірки.</p>
+<noscript><p>Щоб відкрити теми й виконати інтерактиви, увімкніть JavaScript.</p></noscript>
+<div id="year-picker" class="year-picker" aria-label="Рік навчання"></div>
+<div class="course-tools"><label for="filter">Пошук у вибраному рівні</label><input id="filter" type="search" placeholder="Наприклад, макет або композиція"><span id="progress" role="status"></span></div>
+<div id="units"></div>
+</section>
+<section id="gallery" class="wrap block">
+<p class="eyebrow"><span></span> 02 / Детектив стилів</p>
+<h2>Будівля залишає підказки</h2>
+<p class="section-intro">Придивіться до вікон, арок і ритму фасаду. Виберіть ознаку, яку можна обґрунтувати саме цим фото.</p>
+<div id="gallery-items" class="gallery"></div>
+</section>
+<section id="workshop" class="arch-labs wrap" aria-labelledby="lab-heading">
+  <header class="arch-labs__head">
+    <p class="arch-labs__kicker">03 / Майстерня</p>
+    <h2 id="lab-heading">Три експерименти з простором</h2>
+    <p>Зміни одну умову, порівняй результат і поясни, чому так сталося.</p>
+  </header>
+
+  <details class="arch-lab" id="perspective-lab" open>
+    <summary><span>01</span> Перспектива: куди сходяться лінії?</summary>
+    <div class="arch-lab__body">
+      <div>
+        <p>Уяви, що дивишся вздовж вулиці. Підніми рівень очей або змісти точку сходження й простеж за краями дороги та фасадів.</p>
+        <label for="lab-eye">Висота горизонту <output id="lab-eye-val" for="lab-eye"></output></label>
+        <input id="lab-eye" type="range" min="20" max="65" value="42">
+        <label for="lab-vp">Положення точки сходження <output id="lab-vp-val" for="lab-vp"></output></label>
+        <input id="lab-vp" type="range" min="34" max="66" value="50">
+        <label class="arch-lab__check"><input id="lab-guides" type="checkbox" checked> Показати лінії побудови</label>
+        <p class="arch-lab__note"><strong>Перевір:</strong> чи перетинаються продовження країв вулиці на горизонті, якщо точка сходження не посередині?</p>
+      </div>
+      <svg id="lab-perspective" class="arch-lab__canvas" viewBox="0 0 480 275" role="img" aria-label="Модель вулиці в одноточковій перспективі"></svg>
+    </div>
+  </details>
+
+  <details class="arch-lab" id="route-lab">
+    <summary><span>02</span> Павільйон: чи всюди є прохід?</summary>
+    <div class="arch-lab__body">
+      <div>
+        <p>Між входом і зоною відпочинку з’явилася перегородка. Натисни клітинку проходу, щоб поставити або прибрати перешкоду. Знайди спосіб залишити шлях до обох зон.</p>
+        <p class="arch-lab__legend"><b>В</b> вхід · <b>Е</b> експозиція · <b>З</b> зона відпочинку · <b>■</b> перешкода</p>
+        <p id="lab-route-status" class="arch-lab__note" aria-live="polite"></p>
+        <button type="button" class="arch-lab__reset" id="lab-route-reset">Повернути початковий план</button>
+        <p class="arch-lab__caveat">Умови моделі: рух лише між сусідніми клітинками по горизонталі або вертикалі. Реальну доступність, ширину проходів і норми ця вправа не перевіряє.</p>
+      </div>
+      <div id="lab-floor" class="arch-lab__floor" aria-label="Сітка плану павільйону"></div>
+    </div>
+  </details>
+
+  <details class="arch-lab" id="light-lab">
+    <summary><span>03</span> Козирок: де буде тінь?</summary>
+    <div class="arch-lab__body">
+      <div>
+        <p>Над вікном є козирок. Спробуй затінити позначену точку за високого сонця, але залишити її освітленою за низького.</p>
+        <label for="lab-angle">Кут сонця над горизонтом <output id="lab-angle-val" for="lab-angle"></output></label>
+        <input id="lab-angle" type="range" min="15" max="75" value="45">
+        <label for="lab-awning">Винос козирка <output id="lab-awning-val" for="lab-awning"></output></label>
+        <input id="lab-awning" type="range" min="0" max="2" step=".1" value=".8">
+        <p id="lab-light-status" class="arch-lab__note" aria-live="polite"></p>
+        <p class="arch-lab__caveat">Двовимірна схема прямого променя. Похмуре небо, відбиття й орієнтацію фасаду не враховано.</p>
+      </div>
+      <svg id="lab-light" class="arch-lab__canvas" viewBox="0 0 480 275" role="img" aria-label="Бічний розріз вікна, козирка та сонячного променя"></svg>
+    </div>
+  </details>
+  <noscript><p>Щоб змінювати моделі, увімкни JavaScript у браузері.</p></noscript>
+</section>
+
+<section id="journal" class="wrap block notebook">
+<p class="eyebrow"><span></span> 04 / Проєктний щоденник</p>
+<h2>Запишіть і перевірте задум</h2>
+<p class="section-intro">Оберіть реальний простір, який можете безпечно спостерігати. Відділіть те, що побачили, від того, що припускаєте. Записи зберігаються в цьому браузері, нікуди не надсилаються.</p>
+<div class="journal-grid">
+<label for="place">Де і для кого?<textarea id="place" placeholder="Наприклад, зона читання для молодших учнів"></textarea></label>
+<label for="problem">Що помітили?<textarea id="problem" placeholder="Які спостереження вказують на проблему?"></textarea></label>
+<label for="idea">Що зміните?<textarea id="idea" placeholder="Опишіть два рішення й оберіть одне"></textarea></label>
+<label for="evidence">Як перевірите рішення?<textarea id="evidence" placeholder="Що порівняєте або виміряєте до і після?"></textarea></label>
+</div>
+<div class="buttons"><button type="button" id="print" class="primary">Друк / зберегти в PDF</button><a class="button" href="../research-guide.html">Путівник з дослідження КМАН ↗</a><span role="status" id="saved"></span></div>
+</section>
+</main>
+<footer class="wrap foot"><a href="../">← Усі секції КМАН</a><span>Інтерактивний супровід до програми «Архітектура та дизайн».</span></footer>
+<section id="printout" hidden aria-label="Звіт для друку"></section>
+</body></html>
